@@ -9,22 +9,41 @@ little JavaScript, with no build step, so GitHub Pages can serve it as is.
 | Page | File | Figma frame |
 | --- | --- | --- |
 | Home | `index.html` | 01 · Home |
-| Beginner's Guide (all 5 journey states: Prediabetes, Type 1, Type 2, Gestational, Caregiver) | `beginners-guide.html` | 02a–02e |
+| Beginner's Guide (all 5 journey states) | `beginners-guide.html` | 02a–02e |
 | What Is Type 2 Diabetes? | `articles/what-is-type-2-diabetes.html` | 03 |
 | Complications of Type 2 Diabetes | `articles/complications-of-type-2-diabetes.html` | 04 |
 | Sick Day Rules for Type 2 Diabetes | `articles/sick-day-rules-type-2.html` | 05 |
+| Diet and Exercise (Type 1) | `articles/diet-and-exercise-type-1.html` | 06 and 09 (same content) |
+| Reviewing Medications for Type 2 | `articles/medications-for-type-2-diabetes.html` | 07 |
+| When Someone You Love Has Type 2 | `articles/when-someone-you-love-has-type-2.html` | 08 |
+| What Is Gestational Diabetes? | `articles/what-is-gestational-diabetes.html` | 10 |
+| Medicaid in Texas | `articles/medicaid-in-texas.html` | 11 |
+| Prediabetes Risk Check (working quiz) | `risk-check.html` | 12 |
+| Risk Check result | `risk-result.html` | 13 |
+| Your First 30 Days | `first-30-days.html` | 14 |
+| Find Your Community | `find-your-community.html` | 15 |
+| Helpful Resources | `resources.html` | 16 |
+| Glossary (search, A–Z, read-aloud) | `glossary.html` | 17 |
+| Help Paying for Diabetes Care | `help-paying.html` | 18 |
+| About EndoMD | `about.html` | 19 |
+| Share Your Story | `share-your-story.html` | 20 |
+| Search results | `search.html` | 21 |
+| Talk to Us (Contact) | `contact.html` | 22 |
 
-The journey picker works on Home and the Beginner's Guide. You can link straight to a state,
-for example `beginners-guide.html#caregiver`. Article pages have a working table of contents,
-Print, Share, and a "Brief Description" switch that shows only the key paragraph of each section.
+Things that work: the journey picker (link straight to a state with `beginners-guide.html#caregiver`),
+article table of contents, Print, Share and "Brief Description"; the risk quiz and its result; the header
+and footer search; glossary search and A–Z; place filters; checklists that remember ticks on the device;
+"Listen to this page" and glossary speakers (the browser's own voice). Forms show a thank-you note but
+send nothing.
 
-Links to pages that aren't built yet (Managing the Costs, Resources, Glossary,
-Spanish, search and so on) show a short "not part of this preview yet" note instead of a 404.
+Still placeholders: Advanced Guide, For Health Professionals, Spanish, printable PDFs, videos, recipes
+and device guides show a short "not part of this preview yet" note. Phone numbers (555) and the place
+listings are sample data from the Figma file.
 
 ## Files
 
 ```
-index.html, beginners-guide.html, articles/   pages
+*.html, articles/                            pages
 assets/css/site.css                           all styles (colors and type from the Figma styles)
 assets/js/site.js                             shared header/footer, journey data, article tools
 assets/img/                                   photos, exported from Figma as compressed JPEGs
@@ -33,7 +52,8 @@ assets/icons/                                 icons and logos, exported from Fig
 ```
 
 Header, footer and the journey picker content live in `assets/js/site.js`, so you change them in
-one place. The journey card text and article links are in the `JOURNEYS` object.
+one place. The journey card text and article links are in the `JOURNEYS` object, and the search
+index is the `SEARCH` list in the same file.
 
 ## Run it locally
 
