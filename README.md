@@ -18,7 +18,7 @@ The journey picker works on Home and the Beginner's Guide. You can link straight
 for example `beginners-guide.html#caregiver`. Article pages have a working table of contents,
 Print, Share, and a "Brief Description" switch that shows only the key paragraph of each section.
 
-Links to pages that aren't built yet (Managing the Costs, Resources, Glossary, Ask TED,
+Links to pages that aren't built yet (Managing the Costs, Resources, Glossary,
 Spanish, search and so on) show a short "not part of this preview yet" note instead of a 404.
 
 ## Files

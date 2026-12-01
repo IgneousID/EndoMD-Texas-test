@@ -15,7 +15,7 @@
     sickDay: A + "sick-day-rules-type-2.html"
   };
 
-  /* ---------- Header / footer / TED ---------- */
+  /* ---------- Header / footer ---------- */
   function navLink(label, href, key) {
     var cur = key && key === page ? ' aria-current="page"' : "";
     return '<li><a href="' + href + '"' + cur + (href === "#" ? " data-soon" : "") + ">" + label + "</a></li>";
@@ -59,13 +59,6 @@
       '<div class="site-footer__legal"><a href="#" data-soon>Terms of Use</a><a href="#" data-soon>Privacy Policy</a></div>' +
       "</div></div>";
   }
-
-  var ted = document.createElement("button");
-  ted.className = "ted";
-  ted.type = "button";
-  ted.setAttribute("data-soon", "TED, the diabetes guide, isn’t part of this preview yet.");
-  ted.innerHTML = '<span class="ted__avatar" aria-hidden="true">T</span><span class="ted__label"><b>Ask TED</b><span>Your diabetes guide</span></span>';
-  document.body.appendChild(ted);
 
   /* ---------- "Not in this preview" toast ---------- */
   var toast = document.createElement("div");
