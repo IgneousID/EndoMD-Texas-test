@@ -58,7 +58,7 @@ for path in files:
             say = g.select_one(".say")
             defin = clean(" ".join(p.get_text(" ") for p in g.find_all("p")))
             records.append({"k": "glossary", "c": "GLOSSARY", "t": term, "u": rel + "#" + g.get("id", ""),
-                            "d": defin, "s": [{"h": "", "a": "", "x": clean(say.get_text()) if say else ""}]})
+                            "d": defin, "s": [{"h": "", "a": "", "x": clean((say.get_text() if say else "") + " " + " ".join(x.get_text(" ") for x in g.select(".es, .also")))}]})
 
     sections = []
     for sec in main.find_all("section"):

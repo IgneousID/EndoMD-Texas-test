@@ -71,6 +71,19 @@ pip install beautifulsoup4   # once
 python3 scripts/build-search-index.py
 ```
 
+## Glossary
+
+The words live in `scripts/glossary.json` (term, how to say it, plain definition, Spanish, other names).
+`python3 scripts/build-glossary.py` writes them into `glossary.html` and `assets/js/glossary-data.js`.
+Articles use that file to turn the first mention of each word into a pop-up definition. Rebuild the
+search index afterwards.
+
+## Find your community
+
+Every listing on `find-your-community.html` is a real place with a sourced address and phone number.
+The map uses OpenStreetMap through Leaflet (`assets/vendor/leaflet`). The town search uses OpenStreetMap's
+Nominatim service from the visitor's browser.
+
 ## Run it locally
 
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit
