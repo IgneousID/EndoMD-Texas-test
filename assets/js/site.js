@@ -30,10 +30,18 @@
     contact: root + "contact.html"
   };
 
-  /* ---------- Header / footer ---------- */
+  /* ---------- Header / footer (from the Figma "Desktop Default Nav Bar", "Top Navigation Bar" and "Footer" components) ---------- */
+  PAGES.sitemap = root + "sitemap.html";
   function navLink(label, href, key) {
     var cur = key && key === page ? ' aria-current="page"' : "";
-    return '<li><a href="' + href + '"' + cur + (href === "#" ? " data-soon" : "") + ">" + label + "</a></li>";
+    return '<li><a href="' + href + '"' + cur + (href === "#" ? ' data-soon="The For DM Educators section isn’t part of this preview yet."' : "") + ">" + label + "</a></li>";
+  }
+  var searchIcon = '<svg class="search__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-5.6-5.6"/></svg>';
+  function searchForm(id, cls) {
+    return '<form class="search ' + (cls || "") + '" role="search" action="' + PAGES.search + '" method="get" autocomplete="off">' + searchIcon +
+      '<label class="sr-only" for="' + id + '">Search EndoMD Texas</label>' +
+      '<input id="' + id + '" name="q" type="search" placeholder="Search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="' + id + '-list">' +
+      '<ul class="suggest" id="' + id + '-list" role="listbox" hidden></ul></form>';
   }
 
   var header = document.getElementById("site-header");
@@ -41,17 +49,34 @@
     header.className = "site-header";
     header.innerHTML =
       '<div class="site-header__inner">' +
-      '<div class="site-header__top">' +
       '<a class="site-header__logo" href="' + PAGES.home + '"><img src="' + I + 'logo.png" width="226" height="62" alt="EndoMD Texas home"></a>' +
-      '<form class="search" role="search" action="' + PAGES.search + '" method="get"><img src="' + I + 'search.png" alt=""><label class="sr-only" for="q">Search</label><input id="q" name="q" type="search" placeholder="Search"></form>' +
-      "</div>" +
       '<nav class="site-nav" aria-label="Main"><ul>' +
       navLink("Beginner’s Guide", PAGES.guide, "guide") +
-      navLink("Advanced Guide", "#") +
       navLink("Managing the Costs", PAGES.costs, "costs") +
-      navLink("For Health Professionals", "#") +
       navLink("Resources", PAGES.resources, "resources") +
+      navLink("For DM Educators", "#") +
+      "</ul></nav>" +
+      searchForm("q", "site-header__search") +
+      '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="sr-only">Menu</span><span class="menu-btn__bars" aria-hidden="true"></span></button>' +
+      "</div>" +
+      '<div class="mobile-menu" id="mobile-menu" hidden>' +
+      searchForm("mq", "mobile-menu__search") +
+      '<nav aria-label="Main"><ul>' +
+      navLink("Beginner’s Guide", PAGES.guide, "guide") +
+      navLink("Managing Diabetes", PAGES.costs, "costs") +
+      navLink("Resources", PAGES.resources, "resources") +
+      navLink("Glossary", PAGES.glossary, "glossary") +
+      navLink("About Us", PAGES.about, "about") +
       "</ul></nav></div>";
+    var menuBtn = header.querySelector(".menu-btn"), menu = header.querySelector(".mobile-menu");
+    function setMenu(open) {
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.hidden = !open;
+      document.documentElement.classList.toggle("menu-open", open);
+    }
+    menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+    window.matchMedia("(min-width: 1081px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
   }
 
   var footer = document.getElementById("site-footer");
@@ -60,12 +85,12 @@
     footer.innerHTML =
       '<div class="site-footer__inner">' +
       '<div class="site-footer__nav">' +
-      '<form class="search" role="search" action="' + PAGES.search + '" method="get"><img src="' + I + 'search.png" alt=""><label class="sr-only" for="fq">Search</label><input id="fq" name="q" type="search" placeholder="Search"></form>' +
+      searchForm("fq", "site-footer__search") +
       "<div><h2>Quick Links</h2>" +
       '<div class="footer-links">' +
-      '<ul><li><a href="' + PAGES.home + '">Home</a></li><li><a href="' + PAGES.guide + '">Beginner’s Guide</a></li><li><a href="' + PAGES.costs + '">Managing the Costs</a></li><li><a href="' + PAGES.resources + '">Diabetes Resources</a></li></ul>' +
+      '<ul><li><a href="' + PAGES.home + '">Home</a></li><li><a href="' + PAGES.guide + '">Beginner’s Guide</a></li><li><a href="' + PAGES.costs + '">Managing Diabetes</a></li><li><a href="' + PAGES.resources + '">Diabetes Resources</a></li></ul>' +
       '<ul><li><a href="' + PAGES.glossary + '">Glossary</a></li><li><a href="' + PAGES.about + '">About Us</a></li><li><a href="' + PAGES.contact + '">Contact</a></li></ul>' +
-      '<ul><li><a href="' + PAGES.community + '">Find Your Community</a></li><li><a href="#" data-soon>Terms of Use</a></li><li><a href="#" data-soon>Privacy Policy</a></li></ul>' +
+      '<ul><li><a href="' + PAGES.sitemap + '"' + (page === "sitemap" ? ' aria-current="page"' : "") + '>Sitemap</a></li><li><a href="#" data-soon>Terms of Use</a></li><li><a href="#" data-soon>Privacy Policy</a></li></ul>' +
       "</div></div></div>" +
       '<div class="site-footer__brand">' +
       '<img class="logo" src="' + I + 'logo.png" width="290" height="80" alt="EndoMD Texas">' +
@@ -254,7 +279,7 @@
           if (!en.isIntersecting) return;
           links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
         });
-      }, { rootMargin: "-200px 0px -60% 0px" });
+      }, { rootMargin: "-110px 0px -60% 0px" });
       secs.forEach(function (s) { io.observe(s); });
     }
   }
@@ -371,27 +396,94 @@
     var q0 = qs("q"); if (q0) { gin.value = q0; filt(); }
   }
 
-  // Find your community filters
+  // Find your community: filters, distance from your town, OpenStreetMap map (Leaflet)
   var locs = document.getElementById("locs");
   if (locs) {
-    var fbar = document.querySelector(".filters"), cards = locs.querySelectorAll(".loc"), lcount = document.getElementById("loc-count");
+    var fbar = document.querySelector(".filters"), cards = [].slice.call(document.querySelectorAll(".loc")),
+      near = cards.filter(function (c) { return c.hasAttribute("data-lat"); }),
+      lcount = document.getElementById("loc-count"), lnear = document.getElementById("loc-near"), lempty = document.getElementById("loc-empty");
+    var you = { lat: 30.3585, lng: -103.6610, label: "Alpine, TX" }, map = null, youMarker = null, markers = {};
+    function miles(a, b) {
+      var R = 3958.8, toR = Math.PI / 180, dLat = (b.lat - a.lat) * toR, dLng = (b.lng - a.lng) * toR;
+      var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * toR) * Math.cos(b.lat * toR) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 2 * R * Math.asin(Math.sqrt(h));
+    }
     function lfilt() {
       var need = []; fbar.querySelectorAll('button[aria-pressed="true"]').forEach(function (b) { need.push(b.getAttribute("data-f")); });
-      var n = 0;
+      var n = 0, shown = 0;
       cards.forEach(function (c) {
         var tags = c.getAttribute("data-tags").split(" ");
-        var any = need.filter(function (f) { return ["group", "clinic", "tele", "walk"].indexOf(f) > -1; });
-        var all = need.filter(function (f) { return any.indexOf(f) < 0; });
-        var ok = (!any.length || any.some(function (f) { return tags.indexOf(f) > -1; })) && all.every(function (f) { return tags.indexOf(f) > -1; });
-        c.hidden = !ok; if (ok) n++;
+        var ok = !need.length || need.some(function (f) { return tags.indexOf(f) > -1; });
+        c.hidden = !ok; if (ok) { shown++; if (c.hasAttribute("data-lat")) n++; }
+        if (markers[c.id]) { if (ok) markers[c.id].addTo(map); else markers[c.id].remove(); }
       });
       lcount.textContent = n + (n === 1 ? " place" : " places");
+      lempty.hidden = shown > 0;
+      document.querySelector(".loc-h2").hidden = !cards.some(function (c) { return !c.hasAttribute("data-lat") && !c.hidden; });
+    }
+    function sortByDistance() {
+      near.forEach(function (c) {
+        var d = miles(you, { lat: +c.getAttribute("data-lat"), lng: +c.getAttribute("data-lng") });
+        c._d = d; c.querySelector("[data-dist]").textContent = d < 1 ? "Under 1 mile" : "About " + Math.round(d) + (Math.round(d) === 1 ? " mile" : " miles");
+      });
+      near.sort(function (a, b) { return a._d - b._d; }).forEach(function (c) { locs.appendChild(c); });
+      lnear.textContent = "near " + you.label;
+      document.getElementById("you-label").textContent = you.label;
+      if (map) {
+        youMarker.setLatLng([you.lat, you.lng]).setTooltipContent(you.label);
+        var pts = [[you.lat, you.lng]]; near.slice(0, 4).forEach(function (c) { pts.push([+c.getAttribute("data-lat"), +c.getAttribute("data-lng")]); });
+        map.fitBounds(pts, { padding: [30, 30], maxZoom: 12 });
+      }
     }
     fbar.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); lfilt();
     });
-    lfilt();
+    // Map
+    if (window.L) {
+      map = L.map("map", { scrollWheelZoom: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      var dot = function (cls, txt) { return L.divIcon({ className: "pin " + cls, html: "<span>" + (txt || "") + "</span>", iconSize: [28, 28], iconAnchor: [14, 14] }); };
+      youMarker = L.marker([you.lat, you.lng], { icon: dot("pin--you"), keyboard: false }).bindTooltip(you.label).addTo(map);
+      near.forEach(function (c) {
+        var name = c.querySelector("h3").textContent, addr = c.querySelector(".loc__meta span").textContent;
+        markers[c.id] = L.marker([+c.getAttribute("data-lat"), +c.getAttribute("data-lng")], { icon: dot("pin--place"), title: name })
+          .bindPopup("<b>" + esc(name) + "</b><br>" + esc(addr) + '<br><a href="#' + c.id + '">See details</a>').addTo(map);
+      });
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-show]"); if (!b) return;
+        var m = markers[b.getAttribute("data-show")]; if (!m) return;
+        map.setView(m.getLatLng(), 14); m.openPopup();
+        if (window.matchMedia("(max-width: 900px)").matches) document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    } else {
+      document.getElementById("map").hidden = true; document.getElementById("map-fallback").hidden = false;
+    }
+    // Town / ZIP search (OpenStreetMap Nominatim) and "use my location"
+    var tform = document.getElementById("townform"), tin = document.getElementById("town"), tmsg = document.getElementById("town-msg");
+    tform.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = tin.value.trim(); if (!q) return;
+      tmsg.textContent = "Looking up " + q + "…";
+      fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=" + encodeURIComponent(/tx|texas/i.test(q) ? q : q + ", Texas"))
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.length) { tmsg.textContent = "We couldn’t find that place. Try a town name or ZIP code."; return; }
+          you = { lat: +res[0].lat, lng: +res[0].lon, label: q };
+          tmsg.textContent = ""; sortByDistance();
+          document.getElementById("places").scrollIntoView({ behavior: "smooth" });
+        })
+        .catch(function () { tmsg.textContent = "Search isn’t working right now. Dial 2-1-1 for local help."; });
+    });
+    document.getElementById("use-loc").addEventListener("click", function () {
+      if (!navigator.geolocation) { tmsg.textContent = "Your browser can’t share your location."; return; }
+      tmsg.textContent = "Finding you…";
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        you = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: "your location" };
+        tin.value = ""; tmsg.textContent = ""; sortByDistance();
+      }, function () { tmsg.textContent = "We couldn’t get your location. Type your town instead."; });
+    });
+    sortByDistance(); lfilt();
   }
 
   // Forms in this preview don't send anything
@@ -403,54 +495,334 @@
     });
   });
 
-  // Audio sample on Resources
-  var play = document.querySelector("[data-play]");
-  if (play) play.addEventListener("click", function () {
-    speak("Insulin resistance means your body makes insulin, but your cells don’t respond to it well. So sugar stays in your blood instead of going into your cells for energy.");
+  // Audio player (Figma "Audio Player"). Plays an <audio src> if data-src is set, otherwise reads the
+  // script aloud with the device's voice, one sentence at a time, so play, seek, skip and speed all work.
+  document.querySelectorAll("[data-player]").forEach(function (pl) {
+    var playBtn = pl.querySelector(".player__play"), seek = pl.querySelector(".player__seek"), rateBtn = pl.querySelector(".player__rate"),
+      muteBtn = pl.querySelector(".player__mute"), cur = pl.querySelector("[data-cur]"), dur = pl.querySelector("[data-dur]"),
+      tBtn = pl.querySelector("[data-transcript]"), tBox = pl.querySelector(".player__transcript");
+    var script = (pl.querySelector("template[data-script]") || {}).innerHTML || "";
+    script = script.replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    var sentences = script.match(/[^.!?]+[.!?]+/g) || [script];
+    var RATES = [1, 1.25, 1.5, 0.75], ri = 0, muted = false, playing = false, idx = 0, t0 = 0, sentStart = 0, timer = null, token = 0;
+    var WPS = 2.6; // words per second at 1x, about 155 words a minute
+    var lens = sentences.map(function (x) { return x.trim().split(/\s+/).length / WPS; });
+    var starts = []; lens.reduce(function (acc, l, i) { starts[i] = acc; return acc + l; }, 0);
+    var total = lens.reduce(function (a, b) { return a + b; }, 0);
+    function fmt(sec) { sec = Math.max(0, Math.round(sec)); return ("0" + Math.floor(sec / 60)).slice(-2) + ":" + ("0" + sec % 60).slice(-2); }
+    function now() { return playing ? Math.min(total, sentStart + (Date.now() - t0) / 1000 * RATES[ri]) : sentStart; }
+    function paint() {
+      var t = now();
+      seek.value = t; cur.textContent = fmt(t / RATES[ri]); dur.textContent = fmt(total / RATES[ri]);
+      seek.style.setProperty("--p", (t / total * 100) + "%");
+      seek.setAttribute("aria-valuetext", fmt(t / RATES[ri]) + " of " + fmt(total / RATES[ri]));
+      tBox.querySelectorAll("span").forEach(function (sp, i) { sp.classList.toggle("is-on", playing && i === idx); });
+    }
+    seek.max = Math.ceil(total);
+    tBox.innerHTML = sentences.map(function (x) { return "<span>" + esc(x.trim()) + "</span> "; }).join("");
+    if (!("speechSynthesis" in window)) { playBtn.disabled = true; pl.classList.add("is-unsupported"); }
+    function speakFrom(i) {
+      var my = ++token;
+      speechSynthesis.cancel();
+      if (i >= sentences.length) { stop(true); return; }
+      idx = i; sentStart = starts[i]; t0 = Date.now();
+      var u = new SpeechSynthesisUtterance(sentences[i].trim());
+      u.lang = "en-US"; u.rate = RATES[ri]; u.volume = muted ? 0 : 1;
+      u.onend = function () { if (my === token && playing) speakFrom(i + 1); };
+      speechSynthesis.speak(u);
+      paint();
+    }
+    function play() { playing = true; pl.classList.add("is-playing"); playBtn.setAttribute("aria-label", "Pause"); speakFrom(idx); clearInterval(timer); timer = setInterval(paint, 250); }
+    function stop(ended) {
+      token++; playing = false; speechSynthesis.cancel(); clearInterval(timer);
+      pl.classList.remove("is-playing"); playBtn.setAttribute("aria-label", "Play");
+      if (ended) { idx = 0; sentStart = 0; } paint();
+    }
+    function pause() { var t = now(); stop(false); sentStart = t; idx = indexAt(t); sentStart = starts[idx]; paint(); }
+    function indexAt(t) { for (var i = sentences.length - 1; i >= 0; i--) if (starts[i] <= t + 0.01) return i; return 0; }
+    function jump(t) { t = Math.max(0, Math.min(total - 0.01, t)); idx = indexAt(t); sentStart = starts[idx]; if (playing) speakFrom(idx); else paint(); }
+    playBtn.addEventListener("click", function () { playing ? pause() : play(); });
+    pl.querySelectorAll("[data-skip]").forEach(function (b) { b.addEventListener("click", function () { var t = now() + parseFloat(b.getAttribute("data-skip")) * RATES[ri]; jump(parseFloat(b.getAttribute("data-skip")) < 0 && t > starts[idx] - 1 && t < starts[idx] + 1 && idx > 0 ? starts[idx - 1] : t); }); });
+    seek.addEventListener("input", function () { jump(parseFloat(seek.value)); });
+    rateBtn.addEventListener("click", function () { var t = now(); ri = (ri + 1) % RATES.length; rateBtn.textContent = RATES[ri] + "x"; jump(t); });
+    muteBtn.addEventListener("click", function () { muted = !muted; muteBtn.setAttribute("aria-pressed", muted ? "true" : "false"); muteBtn.setAttribute("aria-label", muted ? "Unmute" : "Mute"); if (playing) speakFrom(idx); });
+    tBtn.addEventListener("click", function () { var open = tBox.hidden; tBox.hidden = !open; tBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+    tBox.addEventListener("click", function (e) { var sp = e.target.closest("span"); if (!sp) return; var i = Array.prototype.indexOf.call(tBox.querySelectorAll("span"), sp); idx = i; sentStart = starts[i]; if (!playing) play(); else speakFrom(i); });
+    window.addEventListener("pagehide", function () { if (playing) stop(false); });
+    paint();
   });
 
-  // Site search
-  var SEARCH = [
-    ["ARTICLE · TYPE 2 DIABETES", "What Is Type 2 Diabetes?", "How blood sugar works, why type 2 happens, who is at risk, and how it is managed.", "4 min read", PAGES.whatIs, "article", "type 2 diabetes insulin sugar glucose a1c blood pancreas risk"],
-    ["ARTICLE · TYPE 2 DIABETES", "Complications of Type 2 Diabetes", "How high blood sugar affects your eyes, heart, kidneys, nerves and feet.", "6 min read", PAGES.complications, "article", "complications eyes heart kidney feet nerves neuropathy stroke"],
-    ["ARTICLE · TYPE 2 DIABETES", "Sick Day Rules for Type 2", "Keep taking your insulin when you’re sick — and when to call the doctor.", "6 min read · Printable", PAGES.sickDay, "article", "sick day illness insulin fluids ketones flu"],
-    ["ARTICLE · TYPE 2 DIABETES", "Reviewing Medications for Type 2 Diabetes", "How insulin and other diabetes medicines work, from metformin to GLP-1s.", "3 min read · Listen available", PAGES.meds, "article", "medications medicine insulin metformin ozempic glp-1 sglt-2 pills"],
-    ["ARTICLE · CAREGIVERS", "When Someone You Love Has Type 2 Diabetes", "How to support a loved one without taking over.", "6 min read", PAGES.loved, "article", "caregiver family support loved one insulin meals"],
-    ["ARTICLE · TYPE 1 DIABETES", "Diet and Exercise for People with Type 1 Diabetes", "Carbs, fiber, protein, fats, food labels and staying active with insulin.", "10 min read", PAGES.diet1, "article", "diet food exercise carbs insulin type 1 labels"],
-    ["ARTICLE · GESTATIONAL DIABETES", "What Is Gestational Diabetes?", "Some women need insulin during pregnancy. Here’s what to expect.", "4 min read", PAGES.gdm, "article", "gestational pregnancy baby insulin glucose test"],
-    ["ARTICLE · MANAGING THE COSTS", "Medicaid in Texas", "Who qualifies for Texas Medicaid and CHIP, and how to apply.", "6 min read", PAGES.medicaid, "article", "medicaid chip cost insurance texas income"],
-    ["MANAGING THE COSTS", "Help Paying for Diabetes Care", "If you have Medicare, covered insulin costs no more than $35 a month.", "Guide", PAGES.costs, "guide", "cost pay money insulin medicare medicaid insurance cheap"],
-    ["PREDIABETES", "Are You at Risk for Type 2 Diabetes?", "Answer six yes-or-no questions. Nothing is saved or shared.", "1-minute check", PAGES.risk, "guide", "risk prediabetes test quiz check"],
-    ["NEWLY DIAGNOSED", "Your First 30 Days with Diabetes", "One small focus each week, with a printable checklist.", "Guide · Printable", PAGES.first30, "guide", "new diagnosed start checklist a1c questions doctor"],
-    ["FIND YOUR COMMUNITY", "Find Diabetes Support Near You", "Support groups, clinics, classes and walking clubs across rural Texas.", "Directory", PAGES.community, "guide", "support group clinic community telehealth walking"],
-    ["RESOURCES", "Helpful Resources", "Guides, printables, read-aloud articles and trusted links.", "Guide · Printable", PAGES.resources, "guide", "resources printables devices insulin pen recipes links"]
-  ];
+  // Printable guides: print one sheet
+  document.querySelectorAll("[data-print-this]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sh = b.closest(".sheet");
+      sh.classList.add("is-printing"); document.body.classList.add("print-one");
+      window.print();
+      setTimeout(function () { sh.classList.remove("is-printing"); document.body.classList.remove("print-one"); }, 500);
+    });
+  });
+  // External links open in a new tab
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+
+  /* ---------- Glossary pop-ups in articles (Figma "Hot Blue Pop Up - Glossary") ---------- */
+  function loadScript(src, cb) {
+    var sc = document.createElement("script"); sc.src = src; sc.onload = cb; document.head.appendChild(sc);
+  }
+  var gContent = document.querySelector(".content");
+  if (gContent) loadScript(root + "assets/js/glossary-data.js", function () {
+    var G = window.ENDOMD_GLOSSARY || [], byId = {};
+    G.forEach(function (w) { byId[w.id] = w; });
+    var SKIP_ALIAS = { meter: 1, glucose: 1 };
+    var phrases = [];
+    G.forEach(function (w) {
+      [w.term].concat(w.aliases || []).forEach(function (a) { if (!SKIP_ALIAS[a.toLowerCase()]) phrases.push({ text: a, w: w, exact: /[A-Z]{2,}|\d/.test(a) && a === a.toUpperCase() }); });
+    });
+    phrases.sort(function (a, b) { return b.text.length - a.text.length; });
+    function rx(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[’']/g, "[’']"); }
+    var reCI = new RegExp("\\b(" + phrases.filter(function (p) { return !p.exact; }).map(function (p) { return rx(p.text); }).join("|") + ")\\b", "i");
+    var reCS = new RegExp("\\b(" + phrases.filter(function (p) { return p.exact; }).map(function (p) { return rx(p.text); }).join("|") + ")(?![\\w-])");
+    function lookup(t) { for (var i = 0; i < phrases.length; i++) { var p = phrases[i]; if (p.exact ? p.text === t : p.text.toLowerCase() === t.toLowerCase().replace(/’/g, "’")) return p.w; } return null; }
+    var done = {};
+    gContent.querySelectorAll(".term[href*='glossary.html#']").forEach(function (a) { var id = a.getAttribute("href").split("#")[1]; if (byId[id]) { a.setAttribute("data-term", id); done[id] = 1; } });
+    var walker = document.createTreeWalker(gContent, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var el = n.parentElement;
+        if (!el || el.closest("a, button, h1, h2, h3, h4, h5, figcaption, .bg-table, .toc, script, .video, summary")) return NodeFilter.FILTER_REJECT;
+        if (!el.closest("p, li, dd")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, frag = null, last = 0, guard = 0;
+      while (guard++ < 20) {
+        var rest = text.slice(last), m1 = reCI.exec(rest), m2 = reCS.exec(rest), m = null;
+        [m1, m2].forEach(function (x) { if (x && (!m || x.index < m.index)) m = x; });
+        if (!m) break;
+        var w = lookup(m[1]), start = last + m.index, end = start + m[1].length;
+        if (!w || done[w.id]) { last = end; continue; }
+        done[w.id] = 1;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(frag._pos || 0, start)));
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "term term--auto"; b.setAttribute("data-term", w.id); b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+        b.textContent = text.slice(start, end);
+        frag.appendChild(b); frag._pos = end; last = end;
+      }
+      if (frag) { frag.appendChild(document.createTextNode(text.slice(frag._pos))); node.parentNode.replaceChild(frag, node); }
+    });
+
+    var pop = document.createElement("div"), opener = null;
+    pop.className = "gpop"; pop.setAttribute("role", "dialog"); pop.hidden = true;
+    document.body.appendChild(pop);
+    function closePop(focusBack) {
+      if (pop.hidden) return;
+      pop.hidden = true;
+      if (opener) { opener.setAttribute("aria-expanded", "false"); if (focusBack) opener.focus(); }
+      opener = null;
+    }
+    function openPop(el) {
+      var w = byId[el.getAttribute("data-term")]; if (!w) return;
+      if (opener === el) { closePop(true); return; }
+      closePop(false);
+      opener = el; el.setAttribute("aria-expanded", "true");
+      pop.setAttribute("aria-label", w.term);
+      pop.innerHTML = '<div class="gpop__head"><b>' + esc(w.term) + '</b><button type="button" class="gpop__x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></button></div>' +
+        '<div class="gpop__body"><p class="gpop__say"><i>say “' + esc(w.say) + '”</i><button type="button" class="gpop__speak" aria-label="Hear how to say ' + esc(w.term) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button></p>' +
+        "<p>" + esc(w.def) + '</p><p class="gpop__es">En español: ' + esc(w.es) + '</p><a class="tlink" href="' + PAGES.glossary + "#" + w.id + '">See it in the glossary</a></div>';
+      pop.hidden = false;
+      var r = el.getBoundingClientRect(), pw = Math.min(360, document.documentElement.clientWidth - 24);
+      pop.style.width = pw + "px";
+      var left = Math.min(Math.max(12, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - pw - 12);
+      pop.style.left = left + "px";
+      pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+      pop.querySelector(".gpop__x").focus();
+    }
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-term]");
+      if (t && gContent.contains(t)) { e.preventDefault(); openPop(t); return; }
+      if (e.target.closest(".gpop__x")) { closePop(true); return; }
+      if (e.target.closest(".gpop__speak")) { speak(byId[opener.getAttribute("data-term")].term); return; }
+      if (!pop.hidden && !pop.contains(e.target)) closePop(false);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(true); });
+    window.addEventListener("resize", function () { closePop(false); });
+  });
+
+  // Glossary page: jump to a word from a link (#id) and highlight it
+  if (document.getElementById("glossary") && location.hash) {
+    var gt = document.getElementById(location.hash.slice(1));
+    if (gt && gt.classList.contains("gentry")) gt.classList.add("is-target");
+  }
+
+  /* ---------- Site search (client-side, index built by scripts/build-search-index.py) ---------- */
+  var indexWaiters = null;
+  function withIndex(cb) {
+    if (window.ENDOMD_SEARCH) return cb(window.ENDOMD_SEARCH);
+    if (indexWaiters) { indexWaiters.push(cb); return; }
+    indexWaiters = [cb];
+    var sc = document.createElement("script");
+    sc.src = root + "assets/js/search-index.js";
+    sc.onload = function () { var w = indexWaiters; indexWaiters = null; w.forEach(function (f) { f(window.ENDOMD_SEARCH || []); }); };
+    document.head.appendChild(sc);
+  }
+  var STOP = { the: 1, a: 1, an: 1, of: 1, to: 1, for: 1, and: 1, or: 1, is: 1, are: 1, i: 1, my: 1, me: 1, what: 1, how: 1, do: 1, does: 1, can: 1, in: 1, on: 1, with: 1, about: 1, it: 1, be: 1, if: 1, when: 1 };
+  var SYN = {
+    sugar: ["glucose"], glucose: ["sugar"], cost: ["pay", "price", "afford", "money", "medicaid", "medicare"], money: ["cost", "pay"], pay: ["cost"], cheap: ["cost", "pay"],
+    shot: ["insulin", "inject"], injection: ["insulin", "inject"], feet: ["foot"], foot: ["feet"], eye: ["vision", "retinopathy"], vision: ["eye"],
+    pregnant: ["pregnancy", "gestational"], pregnancy: ["pregnant", "gestational"], baby: ["pregnancy", "gestational"],
+    medicine: ["medication", "drug", "pill"], medication: ["medicine"], pill: ["medication", "medicine"], drug: ["medication", "medicine"],
+    low: ["hypoglycemia"], high: ["hyperglycemia"], diet: ["food", "eat", "meal"], food: ["diet", "eat", "meal"], eat: ["food", "diet", "meal"],
+    exercise: ["active", "walk", "activity"], walk: ["exercise", "walking"], doctor: ["clinic", "provider"], clinic: ["doctor"],
+    sick: ["illness", "flu"], kidney: ["kidneys", "nephropathy"], nerve: ["neuropathy"], heart: ["stroke", "cardio"], help: ["support"],
+    caregiver: ["family", "loved"], family: ["caregiver", "loved"], test: ["check", "a1c"], check: ["test"], insurance: ["medicaid", "medicare", "chip"]
+  };
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, ""); }
+  function stem(w) { return w.length > 4 ? w.replace(/(ies)$/, "y").replace(/(ing|es|s)$/, "") : w; }
+  function parseQuery(q) {
+    var words = norm(q).split(/[^a-z0-9]+/).filter(function (w) { return w && !STOP[w]; });
+    return words.map(function (w) {
+      var alts = [stem(w)];
+      (SYN[w] || SYN[stem(w)] || []).forEach(function (x) { alts.push(stem(x)); });
+      return alts;
+    });
+  }
+  function hitsIn(text, alts) { for (var i = 0; i < alts.length; i++) if (text.indexOf(alts[i]) > -1) return alts[i] === alts[0] ? 2 : 1; return 0; }
+  function countIn(text, alt) { var n = 0, i = 0; while ((i = text.indexOf(alt, i)) > -1 && n < 6) { n++; i += alt.length; } return n; }
+
+  function searchIndex(idx, q, needAll) {
+    var terms = parseQuery(q);
+    if (!terms.length) return [];
+    var nq = norm(q).trim();
+    var out = [];
+    idx.forEach(function (r) {
+      if (!r._n) r._n = { t: norm(r.t), d: norm(r.d), s: r.s.map(function (s) { return { h: norm(s.h), x: norm(s.x) }; }) };
+      var n = r._n, total = 0, matched = 0, secScores = n.s.map(function () { return 0; });
+      terms.forEach(function (alts) {
+        var got = 0, m;
+        if ((m = hitsIn(n.t, alts))) got += 12 * m;
+        if ((m = hitsIn(n.d, alts))) got += 4 * m;
+        n.s.forEach(function (s, i) {
+          var sc = 0;
+          if ((m = hitsIn(s.h, alts))) sc += 6 * m;
+          alts.forEach(function (a, j) { sc += countIn(s.x, a) * (j ? 0.5 : 1); });
+          secScores[i] += sc; got += Math.min(sc, 10);
+        });
+        if (got) matched++;
+        total += got;
+      });
+      if (!matched || (needAll && matched < terms.length)) return;
+      if (r.k === "glossary" && n.t === nq) total += 60;
+      if (n.t.indexOf(nq) > -1) total += 15;
+      var best = 0; secScores.forEach(function (v, i) { if (v > secScores[best]) best = i; });
+      out.push({ r: r, score: total * (matched / terms.length), sec: r.s[best], terms: terms });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+  function hrefFor(h) {
+    var u = root + h.r.u;
+    if (h.r.k !== "glossary" && h.sec && h.sec.a && h.sec !== h.r.s[0]) u += "#" + h.sec.a;
+    return u;
+  }
+  function snippet(h) {
+    var text = (h.sec && h.sec.x) || h.r.d || "";
+    if (h.r.k === "glossary") text = h.r.d;
+    var low = norm(text), at = -1;
+    h.terms.some(function (alts) { return alts.some(function (a) { var i = low.indexOf(a); if (i > -1) { at = i; return true; } return false; }); });
+    if (at < 0) return esc(h.r.d || text.slice(0, 200));
+    var start = Math.max(0, text.lastIndexOf(" ", Math.max(0, at - 70)));
+    var end = Math.min(text.length, at + 170);
+    var cut = text.slice(start, end);
+    var lowCut = norm(cut), marks = [];
+    h.terms.forEach(function (alts) { alts.forEach(function (a) { var i = 0; while ((i = lowCut.indexOf(a, i)) > -1) { marks.push([i, i + a.length]); i += a.length; } }); });
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var html = "", pos = 0;
+    marks.forEach(function (m) { if (m[0] < pos) return; html += esc(cut.slice(pos, m[0])) + "<mark>" + esc(cut.slice(m[0], m[1])) + "</mark>"; pos = m[1]; });
+    html += esc(cut.slice(pos));
+    return (start > 0 ? "… " : "") + html + (end < text.length ? " …" : "");
+  }
+  function runSearch(idx, q) {
+    var hits = searchIndex(idx, q, true), loose = false;
+    if (!hits.length) { hits = searchIndex(idx, q, false); loose = hits.length > 0; }
+    return { hits: hits, loose: loose };
+  }
+
+  // Suggestions under every search box (header, mobile menu, footer)
+  document.querySelectorAll("form.search").forEach(function (form) {
+    var input = form.querySelector("input"), list = form.querySelector(".suggest"), active = -1, items = [];
+    if (!list) return;
+    function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; }
+    function paint() {
+      list.querySelectorAll("li").forEach(function (li, i) { li.setAttribute("aria-selected", i === active ? "true" : "false"); });
+      if (active > -1) input.setAttribute("aria-activedescendant", list.id + "-" + active); else input.removeAttribute("aria-activedescendant");
+    }
+    function update() {
+      var q = input.value.trim();
+      if (q.length < 2) { close(); return; }
+      withIndex(function (idx) {
+        if (input.value.trim() !== q) return;
+        var res = runSearch(idx, q).hits.slice(0, 5);
+        items = res.map(function (h) { return { href: hrefFor(h), html: '<span class="suggest__kind">' + esc(h.r.c || "") + "</span><span>" + esc(h.r.t) + "</span>" }; });
+        items.push({ href: PAGES.search + "?q=" + encodeURIComponent(q), html: '<span class="suggest__all">' + (res.length ? "See all results for “" : "No quick matches. Search for “") + esc(q) + "”</span>" });
+        list.innerHTML = items.map(function (it, i) { return '<li id="' + list.id + "-" + i + '" role="option" aria-selected="false"><a href="' + it.href + '" tabindex="-1">' + it.html + "</a></li>"; }).join("");
+        active = -1; list.hidden = false; input.setAttribute("aria-expanded", "true");
+      });
+    }
+    input.addEventListener("input", update);
+    input.addEventListener("focus", function () { withIndex(function () {}); if (input.value.trim().length > 1) update(); });
+    input.addEventListener("keydown", function (e) {
+      if (list.hidden) return;
+      if (e.key === "ArrowDown") { active = (active + 1) % items.length; paint(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { active = (active - 1 + items.length) % items.length; paint(); e.preventDefault(); }
+      else if (e.key === "Escape") { close(); e.stopPropagation(); }
+      else if (e.key === "Enter" && active > -1) { e.preventDefault(); location.href = items[active].href; }
+    });
+    form.addEventListener("focusout", function () { setTimeout(function () { if (!form.contains(document.activeElement)) close(); }, 120); });
+    form.addEventListener("submit", function (e) { if (!input.value.trim()) { e.preventDefault(); input.focus(); } });
+  });
+
+  // Search results page
   var sres = document.getElementById("sresults");
   if (sres) {
-    var sq = qs("q"), sin = document.getElementById("sq"), kind = "all";
-    sin.value = sq;
-    var GL = { insulin: "A hormone that moves sugar from your blood into your cells. Some people take it as a shot, pen or pump.", a1c: "A blood test that shows your average blood sugar over the past 2–3 months.", cgm: "Continuous glucose monitor — a small sensor worn on the skin that checks your sugar day and night.", hypoglycemia: "Low blood sugar, usually under 70.", carbohydrate: "Foods like bread, rice, tortillas, fruit and sweets that turn into sugar in your body." };
+    var sin = document.getElementById("sq"), kind = "all";
+    sin.value = qs("q");
+    var LABEL = { article: "Article", guide: "Guide or page", glossary: "Glossary word" };
     function srun() {
-      var q = sq.trim().toLowerCase();
-      var words = q.split(/\s+/).filter(Boolean);
-      var hits = !words.length ? [] : SEARCH.filter(function (r) {
-        var hay = (r[1] + " " + r[2] + " " + r[6]).toLowerCase();
-        return words.every(function (w) { return hay.indexOf(w) > -1; });
+      var q = sin.value.trim();
+      withIndex(function (idx) {
+        if (sin.value.trim() !== q) return;
+        var res = q ? runSearch(idx, q) : { hits: [], loose: false }, hits = res.hits;
+        var counts = { all: hits.length, article: 0, guide: 0, glossary: 0 };
+        hits.forEach(function (h) { counts[h.r.k]++; });
+        document.querySelectorAll(".sfilters button").forEach(function (b) {
+          b.querySelector("span:last-child").textContent = counts[b.getAttribute("data-k")];
+          b.setAttribute("aria-pressed", b.getAttribute("data-k") === kind ? "true" : "false");
+        });
+        document.getElementById("scount").textContent = q
+          ? (res.loose ? "No page has every word. Showing " + counts.all + " that match some of them, for “" + q + "”." : counts.all + (counts.all === 1 ? " result" : " results") + " for “" + q + "”.")
+          : "Type a word to search.";
+        var html = "", top = hits[0];
+        if (top && top.r.k === "glossary" && norm(top.r.t) === norm(q) && (kind === "all" || kind === "glossary")) {
+          html += '<div class="qa"><span class="kicker">Quick answer · from the glossary</span><h2>' + esc(top.r.t) + '</h2><p class="psub">' + esc(top.r.d) + '</p><p style="margin-top:12px"><a class="tlink" href="' + hrefFor(top) + '">See it in the glossary</a></p></div>';
+        }
+        hits.filter(function (h) { return (kind === "all" || h.r.k === kind) && !(html && h === top); }).forEach(function (h) {
+          var where = h.r.k !== "glossary" && h.sec && h.sec.h && h.sec !== h.r.s[0] ? " · " + esc(h.sec.h) : "";
+          html += '<a class="result" href="' + hrefFor(h) + '"><span class="kicker">' + esc(h.r.c || LABEL[h.r.k]) + "</span><h2>" + esc(h.r.t) + "</h2><p>" + snippet(h) + "</p><small>" + LABEL[h.r.k] + where + "</small></a>";
+        });
+        if (q && !counts.all) html = '<p class="psub">No results for “' + esc(q) + '”. Try a simple word like “sugar”, “feet” or “cost”, or look in the <a class="tlink" href="' + PAGES.glossary + '">glossary</a>.</p>';
+        sres.innerHTML = html;
       });
-      var gk = GL[q] ? q : null;
-      var counts = { all: hits.length + (gk ? 1 : 0), article: 0, guide: 0, glossary: gk ? 1 : 0 };
-      hits.forEach(function (h) { counts[h[5]]++; });
-      document.querySelectorAll(".sfilters button").forEach(function (b) { b.querySelector("span:last-child").textContent = counts[b.getAttribute("data-k")]; b.setAttribute("aria-pressed", b.getAttribute("data-k") === kind ? "true" : "false"); });
-      document.getElementById("scount").textContent = q ? counts.all + (counts.all === 1 ? " result" : " results") + " for “" + sq + "”." : "Type a word to search.";
-      var html = "";
-      if (gk && (kind === "all" || kind === "glossary")) html += '<div class="qa"><span class="kicker">Quick answer · from the glossary</span><h2>' + esc(gk.charAt(0).toUpperCase() + gk.slice(1)) + '</h2><p class="psub">' + esc(GL[gk]) + '</p><p style="margin-top:12px"><a class="tlink" href="' + PAGES.glossary + '">See all words in the glossary</a></p></div>';
-      hits.filter(function (h) { return kind === "all" || h[5] === kind; }).forEach(function (h) {
-        html += '<a class="result" href="' + h[4] + '"><span class="kicker">' + esc(h[0]) + "</span><h2>" + esc(h[1]) + "</h2><p>" + esc(h[2]) + "</p><small>" + esc(h[3]) + "</small></a>";
-      });
-      if (q && !counts.all) html = '<p class="psub">No results. Try a simple word like “sugar”, “feet” or “cost”.</p>';
-      sres.innerHTML = html;
     }
     document.querySelector(".sfilters").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; kind = b.getAttribute("data-k"); srun(); });
+    var st;
+    sin.addEventListener("input", function () {
+      clearTimeout(st);
+      st = setTimeout(function () { if (history.replaceState) history.replaceState(null, "", "?q=" + encodeURIComponent(sin.value.trim())); srun(); }, 150);
+    });
+    sin.closest("form").addEventListener("submit", function (e) { e.preventDefault(); if (history.replaceState) history.replaceState(null, "", "?q=" + encodeURIComponent(sin.value.trim())); srun(); });
     srun();
   }
 })();

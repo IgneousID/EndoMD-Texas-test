@@ -29,6 +29,7 @@ little JavaScript, with no build step, so GitHub Pages can serve it as is.
 | Share Your Story | `share-your-story.html` | 20 |
 | Search results | `search.html` | 21 |
 | Talk to Us (Contact) | `contact.html` | 22 |
+| Sitemap (linked from the footer) | `sitemap.html` | Footer component |
 
 Things that work: the journey picker (link straight to a state with `beginners-guide.html#caregiver`),
 article table of contents, Print, Share and "Brief Description"; the risk quiz and its result; the header
@@ -45,15 +46,43 @@ listings are sample data from the Figma file.
 ```
 *.html, articles/                            pages
 assets/css/site.css                           all styles (colors and type from the Figma styles)
-assets/js/site.js                             shared header/footer, journey data, article tools
+assets/js/site.js                             shared header/footer, journey data, article tools, search
+assets/js/search-index.js                     generated search index (scripts/build-search-index.py)
 assets/img/                                   photos, exported from Figma as compressed JPEGs
 assets/icons/                                 icons and logos, exported from Figma at 2x
 .nojekyll                                     tells GitHub Pages to serve the files untouched
 ```
 
 Header, footer and the journey picker content live in `assets/js/site.js`, so you change them in
-one place. The journey card text and article links are in the `JOURNEYS` object, and the search
-index is the `SEARCH` list in the same file.
+one place. The journey card text and article links are in the `JOURNEYS` object in the same file.
+
+The header follows the Figma "Desktop Default Nav Bar" (logo, four links, search) and switches to the
+"Top Navigation Bar" hamburger menu at 1080px and below. The footer follows the Figma "Footer" component,
+including its Sitemap link.
+
+## Search
+
+Search runs in the browser. `assets/js/search-index.js` holds the text of every page, article section
+and glossary word, and every search box shows live suggestions from it; `search.html` shows full
+results with highlighted snippets and filters. After you change any page, rebuild the index:
+
+```
+pip install beautifulsoup4   # once
+python3 scripts/build-search-index.py
+```
+
+## Glossary
+
+The words live in `scripts/glossary.json` (term, how to say it, plain definition, Spanish, other names).
+`python3 scripts/build-glossary.py` writes them into `glossary.html` and `assets/js/glossary-data.js`.
+Articles use that file to turn the first mention of each word into a pop-up definition. Rebuild the
+search index afterwards.
+
+## Find your community
+
+Every listing on `find-your-community.html` is a real place with a sourced address and phone number.
+The map uses OpenStreetMap through Leaflet (`assets/vendor/leaflet`). The town search uses OpenStreetMap's
+Nominatim service from the visitor's browser.
 
 ## Run it locally
 
