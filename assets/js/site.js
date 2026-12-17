@@ -368,32 +368,53 @@
     });
   });
 
-  // Glossary
+  // Glossary page: search, A–Z, speakers, deep links
   var gl = document.getElementById("glossary");
   if (gl) {
-    var entries = gl.querySelectorAll(".gentry"), gin = document.getElementById("gq"), az = document.querySelector(".az"), empty = document.getElementById("gempty"), letter = "";
+    var entries = [].slice.call(gl.querySelectorAll(".gentry")), gin = document.getElementById("gq"), az = document.querySelector(".az"),
+      empty = document.getElementById("gempty"), gstatus = document.getElementById("gstatus"), letter = "";
+    var order = entries.slice();
     var have = {}; entries.forEach(function (e) { have[e.getAttribute("data-letter")] = 1; });
     az.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function (L) {
-      return '<button type="button" aria-pressed="false"' + (have[L] ? "" : " disabled") + ">" + L + "</button>";
+      return '<button type="button" aria-pressed="false"' + (have[L] ? "" : " disabled") + ' aria-label="Words starting with ' + L + '">' + L + "</button>";
     }).join("");
+    function names(e) { return norm(e.querySelector("h3").textContent + " | " + ((e.querySelector(".also") || {}).textContent || "")); }
     function filt() {
-      var q = gin.value.trim().toLowerCase(), n = 0;
-      entries.forEach(function (e) {
-        var ok = (!letter || e.getAttribute("data-letter") === letter) && (!q || e.textContent.toLowerCase().indexOf(q) > -1);
-        e.hidden = !ok; if (ok) n++;
+      var q = norm(gin.value.trim()), n = 0, ranked = [];
+      order.forEach(function (e) {
+        var nm = names(e), all = norm(e.textContent);
+        var rank = !q ? 0 : norm(e.querySelector("h3").textContent).indexOf(q) === 0 ? 0 : nm.indexOf(q) > -1 ? 1 : all.indexOf(q) > -1 ? 2 : -1;
+        var ok = (!letter || e.getAttribute("data-letter") === letter) && rank > -1;
+        e.hidden = !ok; if (ok) { n++; ranked.push([rank, e]); }
       });
+      ranked.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (r) { gl.insertBefore(r[1], empty); });
       empty.hidden = n > 0;
+      gstatus.textContent = q ? (n ? n + (n === 1 ? " word matches" : " words match") + " “" + gin.value.trim() + "”." : "No words match “" + gin.value.trim() + "”.")
+        : letter ? n + (n === 1 ? " word starts" : " words start") + " with " + letter + ". Pick the letter again to see all words." : order.length + " words. Type a word, or pick a letter below.";
     }
-    gin.addEventListener("input", function () { letter = ""; az.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); filt(); });
+    function toList() { var top = az.getBoundingClientRect().top + scrollY - 100; if (Math.abs(scrollY - top) > 40) scrollTo({ top: top, behavior: "smooth" }); }
+    gin.addEventListener("input", function () {
+      letter = ""; az.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      entries.forEach(function (e) { e.classList.remove("is-target"); });
+      filt();
+    });
+    document.getElementById("gform").addEventListener("submit", function (e) { e.preventDefault(); filt(); toList(); });
     az.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b || b.disabled) return;
       var on = b.getAttribute("aria-pressed") !== "true";
       az.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-      b.setAttribute("aria-pressed", on ? "true" : "false"); letter = on ? b.textContent : ""; gin.value = ""; filt();
+      b.setAttribute("aria-pressed", on ? "true" : "false"); letter = on ? b.textContent : ""; gin.value = ""; filt(); toList();
     });
     gl.addEventListener("click", function (e) { var b = e.target.closest(".speak"); if (b) speak(b.getAttribute("data-say")); });
-    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-    var q0 = qs("q"); if (q0) { gin.value = q0; filt(); }
+    function goHash() {
+      var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!t || !t.classList.contains("gentry")) return;
+      letter = ""; gin.value = ""; az.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); filt();
+      entries.forEach(function (e) { e.classList.toggle("is-target", e === t); });
+      setTimeout(function () { t.scrollIntoView({ block: "start" }); }, 0);
+    }
+    window.addEventListener("hashchange", goHash);
+    var q0 = qs("q"); if (q0) { gin.value = q0; filt(); setTimeout(toList, 0); } else { filt(); goHash(); }
   }
 
   // Find your community: filters, distance from your town, OpenStreetMap map (Leaflet)
@@ -650,12 +671,6 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(true); });
     window.addEventListener("resize", function () { closePop(false); });
   });
-
-  // Glossary page: jump to a word from a link (#id) and highlight it
-  if (document.getElementById("glossary") && location.hash) {
-    var gt = document.getElementById(location.hash.slice(1));
-    if (gt && gt.classList.contains("gentry")) gt.classList.add("is-target");
-  }
 
   /* ---------- Site search (client-side, index built by scripts/build-search-index.py) ---------- */
   var indexWaiters = null;
