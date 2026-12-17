@@ -1068,3 +1068,14 @@ button.tlink { border: 0; background: none; padding: 0; font: inherit; cursor: p
   .loc h3 { font-size: 22px; }
 }
 .severity__content { min-width: 0; }
+
+/* Anything marked hidden stays hidden, even when a component sets its own display (glossary words, place cards, etc.) */
+[hidden] { display: none !important; }
+.gform { margin: 0; }
+.gstatus { margin-top: 12px; font-size: 18px; font-weight: 600; color: var(--dark-blue); }
+.az { position: sticky; top: 80px; z-index: 5; background: #fff; padding: 10px 0; margin: 22px 0 22px; }
+@media (max-width: 1080px) { .az { top: 72px; } }
+.az { gap: 4px; }
+.az button { width: 38px; }
+.gentry { scroll-margin-top: 190px; }
+@media (max-width: 480px) { .az button { width: 34px; height: 40px; font-size: 18px; } .gentry { scroll-margin-top: 230px; } }
