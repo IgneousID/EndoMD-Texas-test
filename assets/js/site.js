@@ -23,7 +23,7 @@
     community: root + "find-your-community.html",
     resources: root + "resources.html",
     glossary: root + "glossary.html",
-    costs: root + "help-paying.html",
+    costs: root + "managing-the-costs.html",
     about: root + "about.html",
     story: root + "share-your-story.html",
     search: root + "search.html",
@@ -692,7 +692,9 @@
     low: ["hypoglycemia"], high: ["hyperglycemia"], diet: ["food", "eat", "meal"], food: ["diet", "eat", "meal"], eat: ["food", "diet", "meal"],
     exercise: ["active", "walk", "activity"], walk: ["exercise", "walking"], doctor: ["clinic", "provider"], clinic: ["doctor"],
     sick: ["illness", "flu"], kidney: ["kidneys", "nephropathy"], nerve: ["neuropathy"], heart: ["stroke", "cardio"], help: ["support"],
-    caregiver: ["family", "loved"], family: ["caregiver", "loved"], test: ["check", "a1c"], check: ["test"], insurance: ["medicaid", "medicare", "chip"]
+    caregiver: ["family", "loved"], family: ["caregiver", "loved"], test: ["check", "a1c"], check: ["test"], insurance: ["medicaid", "medicare", "chip"],
+    lis: ["extra", "subsidy"], subsidy: ["extra", "lis"], copay: ["copayment"], copayment: ["copay"], supplies: ["supply", "strips", "meter"],
+    strips: ["supplies", "strip"], generic: ["generics", "cheaper"], prescription: ["medicine", "drug"], afford: ["cost", "pay"], expensive: ["cost", "afford"]
   };
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, ""); }
   function stem(w) { return w.length > 4 ? w.replace(/(ies)$/, "y").replace(/(ing|es|s)$/, "") : w; }

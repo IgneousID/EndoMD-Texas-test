@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" role="img" aria-labelledby="t d">
+  <title id="t">A free Medicare counselor helps an older Texan by phone</title>
+  <desc id="d">A counselor wearing a headset talks with an older woman on her phone. Between them, a tablet shows a map of Texas with a pin in West Texas.</desc>
+  <!-- EndoMD banner style: flat fills, blank faces, light from the upper left, subjects cropped by the bottom edge -->
+  <rect id="background" width="1280" height="540" fill="#23AACC"/>
+
+  <g id="call-line" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 18" opacity="0.9">
+    <path d="M338,252 C470,-24 830,-24 1074,214"/>
+  </g>
+
+  <g id="tablet">
+    <rect x="455" y="70" width="370" height="500" rx="30" fill="#FFFFFF"/>
+    <path d="M800,70 h-6 a30,30 0 0 1 30,30 V570 h1 V100 a30,30 0 0 0 -25,-30 Z" fill="#DFDFDF"/>
+    <rect x="477" y="92" width="326" height="470" rx="16" fill="#8CC8EA"/>
+    <g id="texas">
+      <path d="M579.0,108.0 L641.8,108.0 L641.8,154.9 L644.9,155.6 L654.2,159.3 L658.3,160.5 L663.4,163.6 L670.7,164.8 L681.0,165.3 L684.1,169.7 L691.3,170.9 L699.6,172.6 L705.8,169.7 L712.0,172.1 L718.2,174.5 L725.4,171.6 L733.7,171.3 L739.9,169.7 L747.1,172.8 L755.4,177.4 L764.9,179.3 L764.9,192.1 L764.9,216.8 L768.8,221.6 L771.9,226.5 L775.0,236.6 L774.0,243.4 L771.5,253.1 L771.9,260.3 L769.0,272.4 L763.6,272.9 L750.2,280.4 L743.0,286.9 L736.8,293.0 L725.4,298.5 L716.1,303.8 L707.9,311.1 L702.7,317.1 L698.6,324.4 L695.5,332.8 L695.5,342.5 L697.5,352.2 L700.6,363.1 L694.4,364.8 L689.3,361.9 L678.9,359.4 L670.7,355.8 L660.3,349.8 L657.2,340.1 L652.1,325.6 L645.9,319.5 L635.6,306.2 L631.4,293.0 L627.3,284.5 L620.1,278.4 L612.8,270.7 L604.6,270.0 L594.2,268.0 L586.0,271.2 L582.9,280.9 L577.7,289.8 L573.6,289.3 L567.4,285.7 L559.1,282.1 L550.9,274.8 L544.7,265.1 L540.5,251.9 L532.3,244.6 L526.1,238.6 L517.8,231.3 L511.6,224.0 L506.9,222.1 L505.0,218.0 L505.0,216.8 L578.5,216.8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+      <g id="pin" transform="translate(566 256)">
+        <path d="M0,0 C-6,-12 -18,-22 -18,-36 a18,18 0 0 1 36,0 C18,-22 6,-12 0,0 Z" fill="#F02046"/>
+        <circle cx="0" cy="-36" r="7" fill="#FFFFFF"/>
+      </g>
+    </g>
+    <g id="screen-text" fill="#FFFFFF">
+      <rect x="517" y="402" width="246" height="12" rx="6"/>
+      <rect x="517" y="430" width="160" height="12" rx="6"/>
+      <rect x="517" y="458" width="206" height="12" rx="6"/>
+      <rect x="517" y="486" width="120" height="12" rx="6"/>
+    </g>
+  </g>
+
+  <g id="counselor">
+    <path id="counselor-body" d="M92,560 C96,470 136,428 198,414 L312,414 C374,428 412,470 416,560 Z" fill="#EA3471"/>
+    <path d="M330,418 C380,436 410,476 416,560 L356,560 C352,500 344,452 330,418 Z" fill="#D02A62"/>
+    <path d="M224,414 L254,470 L284,414 Z" fill="#FFFFFF"/>
+    <rect x="228" y="352" width="52" height="72" rx="10" fill="#F8B385"/>
+    <ellipse cx="256" cy="292" rx="78" ry="94" fill="#FAD0AE"/>
+    <path d="M300,214 C320,240 334,276 334,300 C334,330 322,358 306,376 C320,344 322,300 300,214 Z" fill="#F8B385"/>
+    <path id="counselor-hair" d="M178,300 C166,224 206,188 262,192 C300,194 324,214 332,246 C300,238 262,232 226,250 C214,270 212,300 214,330 C200,340 186,328 178,300 Z" fill="#452926"/>
+    <path d="M184,250 C170,300 176,352 196,388 C178,380 164,342 164,302 C164,276 172,258 184,250 Z" fill="#452926"/>
+    <ellipse cx="204" cy="304" rx="15" ry="22" fill="#F8B385"/>
+    <g id="headset" fill="none" stroke="#15215C" stroke-linecap="round">
+      <path d="M190,290 C182,196 330,180 338,280" stroke-width="10"/>
+      <path d="M200,338 C232,384 286,390 322,366" stroke-width="6"/>
+    </g>
+    <rect x="182" y="278" width="38" height="56" rx="15" fill="#15215C"/>
+    <circle cx="330" cy="362" r="10" fill="#15215C"/>
+  </g>
+
+  <g id="older-texan">
+    <path id="texan-body" d="M864,560 C870,466 910,422 972,410 L1098,410 C1160,422 1198,466 1204,560 Z" fill="#59C2B4"/>
+    <path d="M1120,414 C1166,430 1198,470 1204,560 L1146,560 C1142,500 1134,450 1120,414 Z" fill="#3FA596"/>
+    <rect x="1008" y="350" width="54" height="74" rx="10" fill="#D9824A"/>
+    <ellipse cx="1030" cy="290" rx="80" ry="96" fill="#E89457"/>
+    <path d="M1070,206 C1096,232 1112,266 1112,298 C1112,330 1100,358 1082,378 C1098,344 1100,296 1070,206 Z" fill="#D9824A"/>
+    <path id="texan-hair" d="M952,276 C948,220 984,190 1034,190 C1090,190 1120,226 1118,282 C1116,312 1106,334 1094,346 C1100,306 1094,264 1066,240 C1032,228 990,238 966,262 C960,268 956,272 952,276 Z" fill="#E6E6E6"/>
+    <path d="M1066,240 C1090,258 1102,290 1098,328 C1110,306 1116,276 1110,252 C1100,240 1084,236 1066,240 Z" fill="#CFCFCF"/>
+    <circle cx="1096" cy="196" r="38" fill="#E6E6E6"/>
+    <path d="M1124,190 a38,38 0 0 1 -50,34 a38,38 0 0 0 50,-34 Z" fill="#CFCFCF"/>
+    <ellipse cx="1102" cy="300" rx="14" ry="21" fill="#D9824A"/>
+    <path id="texan-arm" d="M1150,560 L1214,560 C1214,480 1196,400 1150,346 L1112,368 C1138,420 1150,490 1150,560 Z" fill="#3FA596"/>
+    <rect x="1086" y="246" width="40" height="84" rx="10" fill="#15215C" transform="rotate(-14 1106 288)"/>
+    <ellipse cx="1124" cy="330" rx="26" ry="32" fill="#E89457"/>
+    <path d="M1104,318 C1112,306 1132,304 1144,316" fill="none" stroke="#D9824A" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

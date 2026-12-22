@@ -8,11 +8,12 @@ import glob, json, os, re
 from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = {"search.html", "risk-result.html", "sitemap.html"}
+SKIP = {"search.html", "risk-result.html", "sitemap.html", "help-paying.html"}
 GUIDE_KICKERS = {
     "index.html": "HOME", "beginners-guide.html": "BEGINNER’S GUIDE", "risk-check.html": "PREDIABETES",
     "first-30-days.html": "NEWLY DIAGNOSED", "find-your-community.html": "FIND YOUR COMMUNITY",
-    "resources.html": "RESOURCES", "glossary.html": "GLOSSARY", "help-paying.html": "MANAGING THE COSTS",
+    "resources.html": "RESOURCES", "glossary.html": "GLOSSARY", "managing-the-costs.html": "MANAGING THE COSTS",
+    "printables.html": "PRINTABLE GUIDES",
     "about.html": "ABOUT ENDOMD", "share-your-story.html": "SHARE YOUR STORY", "contact.html": "TALK TO US",
 }
 ARTICLE_TOPICS = {
@@ -20,6 +21,8 @@ ARTICLE_TOPICS = {
     "medicaid-in-texas.html": "MANAGING THE COSTS", "medications-for-type-2-diabetes.html": "TYPE 2 DIABETES",
     "sick-day-rules-type-2.html": "TYPE 2 DIABETES", "what-is-gestational-diabetes.html": "GESTATIONAL DIABETES",
     "what-is-type-2-diabetes.html": "TYPE 2 DIABETES", "when-someone-you-love-has-type-2.html": "CAREGIVERS",
+    "medicare-explained.html": "MANAGING THE COSTS", "medicare-diabetes-supplies.html": "MANAGING THE COSTS",
+    "medicare-extra-help.html": "MANAGING THE COSTS", "medicare-in-texas.html": "MANAGING THE COSTS", "affording-diabetes-medicines.html": "MANAGING THE COSTS",
 }
 
 def clean(s):
