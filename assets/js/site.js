@@ -576,7 +576,7 @@
   // Printable guides: print one sheet
   document.querySelectorAll("[data-print-this]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var sh = b.closest(".sheet");
+      var sh = b.closest(".sheet, [data-print-sheet]");
       sh.classList.add("is-printing"); document.body.classList.add("print-one");
       window.print();
       setTimeout(function () { sh.classList.remove("is-printing"); document.body.classList.remove("print-one"); }, 500);
