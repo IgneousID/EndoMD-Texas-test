@@ -18,6 +18,7 @@ little JavaScript, with no build step, so GitHub Pages can serve it as is.
 | When Someone You Love Has Type 2 | `articles/when-someone-you-love-has-type-2.html` | 08 |
 | What Is Gestational Diabetes? | `articles/what-is-gestational-diabetes.html` | 10 |
 | Medicaid in Texas | `articles/medicaid-in-texas.html` | 11 |
+| What to Do If Your Medications Are Costing You a Lot | `articles/affording-diabetes-medicines.html` | 27 |
 | Prediabetes Risk Check (working quiz) | `risk-check.html` | 12 |
 | Risk Check result | `risk-result.html` | 13 |
 | Your First 30 Days | `first-30-days.html` | 14 |
